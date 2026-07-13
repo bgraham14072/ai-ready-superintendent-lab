@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The AI-Ready Superintendent Lab helps district leaders move from AI awareness to responsible, practical action.">
+  <title>AI-Ready Superintendent Lab</title>
+  <style>
+    :root {
+      --ink:#10233f; --navy:#07182f; --blue:#1e63e9; --cyan:#70e0dc;
+      --cream:#f7f4ed; --paper:#fffdf8; --line:rgba(16,35,63,.14); --muted:#5d6a7b;
+      --shadow:0 24px 70px rgba(7,24,47,.12); --radius:28px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    button,input,select { font:inherit; }
+    a { color:inherit; }
+    .wrap { width:min(1180px,calc(100% - 40px)); margin:auto; }
+    .nav { position:sticky; top:0; z-index:20; background:rgba(255,253,248,.88); backdrop-filter:blur(18px); border-bottom:1px solid var(--line); }
+    .nav-inner { min-height:74px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:12px; text-decoration:none; font-weight:800; letter-spacing:-.02em; }
+    .mark { width:38px; height:38px; display:grid; place-items:center; color:white; background:var(--navy); border-radius:12px; box-shadow:inset -7px -7px 0 var(--blue); }
+    .nav-links { display:flex; align-items:center; gap:26px; color:var(--muted); font-weight:650; }
+    .nav-links a { text-decoration:none; }
+    .btn { border:0; border-radius:999px; padding:13px 19px; font-weight:750; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:9px; text-decoration:none; transition:transform .2s,box-shadow .2s,background .2s; }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-primary { color:white; background:var(--blue); box-shadow:0 12px 30px rgba(30,99,233,.24); }
+    .btn-dark { color:white; background:var(--navy); }
+    .btn-light { color:var(--navy); background:white; }
+    .hero { position:relative; overflow:hidden; padding:84px 0 64px; background:var(--cream); }
+    .hero::before { content:""; position:absolute; width:520px; height:520px; right:-190px; top:-180px; border-radius:50%; background:var(--cyan); opacity:.28; filter:blur(1px); }
+    .hero-grid { position:relative; display:grid; grid-template-columns:1.12fr .88fr; gap:70px; align-items:center; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; text-transform:uppercase; letter-spacing:.13em; font-size:.78rem; font-weight:850; color:var(--blue); }
+    .eyebrow::before { content:""; width:34px; height:2px; background:currentColor; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { margin:20px 0 22px; max-width:800px; font-size:clamp(3rem,6vw,5.7rem); line-height:.94; letter-spacing:-.067em; }
+    h2 { margin:12px 0 18px; font-size:clamp(2.2rem,4vw,3.7rem); line-height:1; letter-spacing:-.052em; }
+    h3 { font-size:1.18rem; letter-spacing:-.02em; }
+    .lead { max-width:680px; color:var(--muted); font-size:1.18rem; line-height:1.7; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .microcopy { margin-top:16px; color:var(--muted); font-size:.9rem; }
+    .hero-panel { position:relative; min-height:490px; padding:32px; border-radius:34px; color:white; background:var(--navy); box-shadow:var(--shadow); overflow:hidden; }
+    .hero-panel::after { content:"AI"; position:absolute; right:-24px; bottom:-66px; font-size:14rem; line-height:1; font-weight:900; letter-spacing:-.09em; color:rgba(112,224,220,.12); }
+    .signal { width:12px; height:12px; border-radius:50%; background:var(--cyan); box-shadow:0 0 0 7px rgba(112,224,220,.12); }
+    .panel-label { display:flex; align-items:center; gap:12px; font-size:.8rem; text-transform:uppercase; letter-spacing:.13em; color:#b9c7d8; }
+    .hero-panel h3 { position:relative; z-index:1; margin:56px 0 24px; font-size:2.35rem; line-height:1.05; letter-spacing:-.045em; }
+    .outcomes { position:relative; z-index:1; display:grid; gap:13px; }
+    .outcome { display:flex; gap:14px; align-items:flex-start; padding:15px 0; border-top:1px solid rgba(255,255,255,.13); }
+    .num { color:var(--cyan); font-weight:850; }
+    section { padding:100px 0; }
+    .section-head { max-width:780px; margin-bottom:46px; }
+    .section-head p { color:var(--muted); font-size:1.07rem; line-height:1.7; }
+    .proof { border-bottom:1px solid var(--line); background:white; }
+    .proof-grid { display:grid; grid-template-columns:repeat(4,1fr); }
+    .proof-item { padding:26px; border-right:1px solid var(--line); }
+    .proof-item:last-child { border-right:0; }
+    .proof-item strong { display:block; margin-bottom:6px; font-size:1.02rem; }
+    .proof-item span { color:var(--muted); font-size:.92rem; line-height:1.5; }
+    .program { background:white; }
+    .pill-row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:30px; }
+    .pill { border:1px solid var(--line); background:transparent; color:var(--muted); padding:11px 15px; border-radius:999px; cursor:pointer; font-weight:700; }
+    .pill.active { color:white; border-color:var(--navy); background:var(--navy); }
+    .topic-stage { min-height:265px; display:grid; grid-template-columns:.78fr 1.22fr; gap:50px; padding:44px; border-radius:var(--radius); background:var(--cream); }
+    .topic-kicker { color:var(--blue); font-weight:800; }
+    .topic-stage h3 { margin:12px 0 10px; font-size:2rem; }
+    .topic-stage p { color:var(--muted); line-height:1.7; }
+    .topic-list { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .topic-list div { padding:16px; border-radius:16px; background:rgba(255,255,255,.74); border:1px solid rgba(16,35,63,.08); }
+    .pathways { background:var(--navy); color:white; overflow:hidden; }
+    .pathways .section-head p { color:#bac5d4; }
+    .path-toggle { display:flex; width:max-content; max-width:100%; gap:7px; padding:6px; margin-bottom:30px; border-radius:999px; background:rgba(255,255,255,.08); }
+    .path-toggle button { border:0; border-radius:999px; padding:12px 18px; cursor:pointer; color:#c5d0de; background:transparent; font-weight:750; }
+    .path-toggle button.active { color:var(--navy); background:var(--cyan); }
+    .path-card { display:grid; grid-template-columns:1fr 1fr; border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); overflow:hidden; background:rgba(255,255,255,.04); }
+    .path-copy { padding:48px; }
+    .path-copy h3 { margin:10px 0 16px; font-size:2.35rem; }
+    .path-copy p { color:#bac5d4; line-height:1.7; }
+    .checklist { display:grid; gap:13px; padding:48px; background:rgba(255,255,255,.05); }
+    .check { display:flex; gap:13px; align-items:flex-start; }
+    .check b { display:grid; place-items:center; flex:0 0 24px; height:24px; border-radius:50%; color:var(--navy); background:var(--cyan); }
+    .benefit-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .benefit { padding:30px; border:1px solid var(--line); border-radius:22px; background:white; }
+    .benefit-icon { width:42px; height:42px; display:grid; place-items:center; margin-bottom:38px; border-radius:14px; background:var(--cream); color:var(--blue); font-weight:900; }
+    .benefit p { color:var(--muted); line-height:1.6; }
+    .credential { padding-top:0; }
+    .credential-band { display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; padding:55px; border-radius:var(--radius); background:linear-gradient(135deg,#eaf4ff,#e9fbf9); }
+    .badge { width:min(310px,100%); aspect-ratio:1; display:grid; place-items:center; justify-self:center; position:relative; border-radius:50%; color:white; text-align:center; background:var(--blue); box-shadow:0 25px 60px rgba(30,99,233,.2),inset 0 0 0 12px rgba(255,255,255,.16); }
+    .badge::before,.badge::after { content:""; position:absolute; width:48%; height:48%; background:var(--cyan); opacity:.28; transform:rotate(45deg); z-index:0; }
+    .badge::before { left:-5%; bottom:-10%; }.badge::after { right:-5%; bottom:-10%; }
+    .badge span { position:relative; z-index:1; width:70%; font-weight:850; font-size:1.35rem; line-height:1.25; }
+    .credential-steps { display:grid; gap:16px; margin-top:22px; }
+    .credential-step { display:grid; grid-template-columns:34px 1fr; gap:13px; }
+    .credential-step b { display:grid; place-items:center; height:34px; border-radius:11px; color:white; background:var(--navy); }
+    .credential-step p { margin:3px 0 0; color:var(--muted); }
+    .faq { background:var(--cream); }
+    .faq-grid { display:grid; grid-template-columns:.72fr 1.28fr; gap:70px; }
+    .faq-list { border-top:1px solid var(--line); }
+    details { border-bottom:1px solid var(--line); }
+    summary { cursor:pointer; list-style:none; padding:23px 42px 23px 0; position:relative; font-weight:790; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+"; position:absolute; right:6px; top:18px; font-size:1.5rem; color:var(--blue); }
+    details[open] summary::after { content:"–"; }
+    details p { color:var(--muted); line-height:1.7; padding:0 34px 22px 0; }
+    .cta { padding:30px 0; background:var(--cream); }
+    .cta-card { position:relative; overflow:hidden; padding:70px; border-radius:34px; color:white; background:var(--blue); }
+    .cta-card::after { content:""; position:absolute; width:380px; height:380px; border-radius:50%; right:-130px; top:-160px; background:var(--cyan); opacity:.38; }
+    .cta-grid { position:relative; z-index:1; display:grid; grid-template-columns:1fr auto; gap:45px; align-items:end; }
+    .cta-card h2 { max-width:760px; margin-bottom:12px; }
+    .cta-card p { max-width:650px; margin:0; color:#e9f1ff; font-size:1.07rem; line-height:1.65; }
+    footer { padding:42px 0; background:var(--cream); }
+    .footer-inner { display:flex; justify-content:space-between; gap:30px; color:var(--muted); font-size:.9rem; }
+    .modal { border:0; border-radius:26px; width:min(560px,calc(100% - 30px)); padding:0; box-shadow:0 35px 100px rgba(7,24,47,.3); }
+    .modal::backdrop { background:rgba(7,24,47,.68); backdrop-filter:blur(5px); }
+    .modal-inner { padding:34px; }
+    .modal-top { display:flex; justify-content:space-between; gap:20px; align-items:start; }
+    .close { border:1px solid var(--line); background:white; width:38px; height:38px; border-radius:50%; cursor:pointer; font-size:1.25rem; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0; }
+    label { display:grid; gap:7px; color:var(--muted); font-size:.88rem; font-weight:700; }
+    label.full { grid-column:1/-1; }
+    input,select { width:100%; border:1px solid var(--line); border-radius:12px; padding:12px 13px; color:var(--ink); background:white; }
+    .form-note { color:var(--muted); font-size:.82rem; line-height:1.5; }
+    .success { display:none; padding:18px; border-radius:16px; background:#e7f8f1; color:#174e38; }
+    @media (max-width:900px) {
+      .hero-grid,.path-card,.credential-band,.faq-grid { grid-template-columns:1fr; }
+      .hero-panel { min-height:auto; }
+      .proof-grid,.benefit-grid { grid-template-columns:1fr 1fr; }
+      .topic-stage { grid-template-columns:1fr; }
+      .nav-links a:not(.btn) { display:none; }
+    }
+    @media (max-width:620px) {
+      .wrap { width:min(100% - 24px,1180px); }
+      .brand span:last-child { max-width:170px; font-size:.9rem; }
+      .nav .btn { display:none; }
+      .hero { padding-top:58px; }
+      h1 { font-size:3.35rem; }
+      section { padding:72px 0; }
+      .proof-grid,.benefit-grid,.topic-list { grid-template-columns:1fr; }
+      .proof-item { border-right:0; border-bottom:1px solid var(--line); }
+      .topic-stage,.path-copy,.checklist,.credential-band,.cta-card { padding:28px; }
+      .path-toggle { width:100%; border-radius:22px; }
+      .path-toggle button { flex:1; }
+      .cta-grid { grid-template-columns:1fr; align-items:start; }
+      .form-grid { grid-template-columns:1fr; }
+      .footer-inner { flex-direction:column; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none!important; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top"><span class="mark">AI</span><span>AI-Ready Superintendent Lab</span></a>
+      <div class="nav-links"><a href="#program">Program</a><a href="#pathways">Pathways</a><a href="#faq">FAQ</a><button class="btn btn-primary open-interest">Future cohorts</button></div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Leadership for the AI era</span>
+          <h1>Lead AI with clarity, courage, and purpose.</h1>
+          <p class="lead">A practical learning lab for superintendents and assistant superintendents who want to move beyond the hype—building the knowledge, judgment, and tools to guide responsible AI use across an entire school system.</p>
+          <div class="hero-actions"><button class="btn btn-primary open-interest">Join the interest list <span aria-hidden="true">→</span></button><a class="btn btn-light" href="#program">Explore the lab</a></div>
+          <p class="microcopy">Designed for district leaders. Grounded in real work. Built for immediate application.</p>
+        </div>
+        <aside class="hero-panel" aria-label="Program outcomes">
+          <div class="panel-label"><span class="signal"></span>What leaders leave with</div>
+          <h3>A strategy you can explain—and a practice you can sustain.</h3>
+          <div class="outcomes">
+            <div class="outcome"><span class="num">01</span><span>A district-level framework for thoughtful AI adoption</span></div>
+            <div class="outcome"><span class="num">02</span><span>Hands-on experience with high-value leadership tools</span></div>
+            <div class="outcome"><span class="num">03</span><span>Practical artifacts ready to use with your team</span></div>
+            <div class="outcome"><span class="num">04</span><span>A trusted network of peers doing the same hard work</span></div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <div class="proof" aria-label="Program principles">
+      <div class="wrap proof-grid">
+        <div class="proof-item"><strong>Leader-centered</strong><span>Built for the decisions district leaders actually face.</span></div>
+        <div class="proof-item"><strong>Application-first</strong><span>Every session connects learning to useful work.</span></div>
+        <div class="proof-item"><strong>Responsible by design</strong><span>Ethics, privacy, equity, and trust stay in the room.</span></div>
+        <div class="proof-item"><strong>Human connection</strong><span>Guided learning plus a professional peer network.</span></div>
+      </div>
+    </div>
+
+    <section class="program" id="program">
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">The program</span><h2>From awareness to district-wide action.</h2><p>The lab blends strategic leadership, practical exploration, and peer learning. Select a focus below to see how each strand connects directly to the superintendent’s work.</p></div>
+        <div class="pill-row" role="tablist" aria-label="Program focus areas">
+          <button class="pill active" role="tab" aria-selected="true" data-topic="strategy">Strategy</button>
+          <button class="pill" role="tab" aria-selected="false" data-topic="practice">Practice</button>
+          <button class="pill" role="tab" aria-selected="false" data-topic="people">People</button>
+          <button class="pill" role="tab" aria-selected="false" data-topic="responsibility">Responsibility</button>
+        </div>
+        <div class="topic-stage" id="topic-stage" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="pathways" id="pathways">
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">Choose your pathway</span><h2>One community. Two ways to participate.</h2><p>Leaders can engage for professional growth or pursue a more structured micro-credential. Both pathways emphasize relevant learning, practical application, and collegial exchange.</p></div>
+        <div class="path-toggle" role="tablist" aria-label="Learning pathways"><button class="active" role="tab" aria-selected="true" data-path="participant">General participation</button><button role="tab" aria-selected="false" data-path="credential">Micro-credential</button></div>
+        <div class="path-card" id="path-card" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">Why it matters</span><h2>Designed around the realities of district leadership.</h2><p>The goal is not to make superintendents into technologists. It is to help them become confident, informed leaders of technology-enabled change.</p></div>
+        <div class="benefit-grid">
+          <article class="benefit"><div class="benefit-icon">01</div><h3>Make better decisions</h3><p>Separate durable opportunity from short-lived novelty and ask sharper questions of vendors, teams, and advisors.</p></article>
+          <article class="benefit"><div class="benefit-icon">02</div><h3>Save leadership time</h3><p>Use AI thoughtfully for synthesis, communication, planning, professional learning, and other high-leverage work.</p></article>
+          <article class="benefit"><div class="benefit-icon">03</div><h3>Strengthen trust</h3><p>Communicate a clear purpose for AI while addressing privacy, bias, academic integrity, equity, and community concerns.</p></article>
+          <article class="benefit"><div class="benefit-icon">04</div><h3>Support educators</h3><p>Create conditions for safe experimentation, useful professional learning, and instructionally sound classroom practice.</p></article>
+          <article class="benefit"><div class="benefit-icon">05</div><h3>Build coherence</h3><p>Connect policy, curriculum, operations, technology, and professional learning around a shared district direction.</p></article>
+          <article class="benefit"><div class="benefit-icon">06</div><h3>Lead with peers</h3><p>Learn alongside colleagues who understand the pressures, politics, and possibilities unique to the superintendency.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="credential">
+      <div class="wrap credential-band">
+        <div>
+          <span class="eyebrow">Micro-credential</span><h2>Evidence of learning that lives in the work.</h2>
+          <p class="lead">The credential pathway recognizes meaningful application—not seat time. Participants develop evidence connected to a real district priority and reflect on the leadership choices behind it.</p>
+          <div class="credential-steps">
+            <div class="credential-step"><b>1</b><div><strong>Learn</strong><p>Engage in the cohort’s core learning experiences.</p></div></div>
+            <div class="credential-step"><b>2</b><div><strong>Apply</strong><p>Create a practical artifact tied to district leadership.</p></div></div>
+            <div class="credential-step"><b>3</b><div><strong>Reflect</strong><p>Explain the rationale, safeguards, and intended impact.</p></div></div>
+            <div class="credential-step"><b>4</b><div><strong>Demonstrate</strong><p>Meet the published evidence criteria for the cohort.</p></div></div>
+          </div>
+        </div>
+        <div class="badge" aria-label="AI-Ready District Leadership micro-credential"><span>AI-Ready<br>District Leadership<br>Micro-Credential</span></div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="wrap faq-grid">
+        <div class="section-head"><span class="eyebrow">Frequently asked questions</span><h2>The practical details.</h2><p>Future-cohort dates, tuition, and final credential requirements will be published with each cohort announcement.</p></div>
+        <div class="faq-list">
+          <details><summary>Who is the lab designed for?</summary><p>The primary audience is practicing superintendents and assistant superintendents. The work is framed around system leadership, district governance, organizational change, communication, and responsible implementation.</p></details>
+          <details><summary>Do I need technical expertise?</summary><p>No. Curiosity and a willingness to practice are more important than technical background. Concepts are explained in plain language and connected to recognizable leadership tasks.</p></details>
+          <details><summary>What is the time commitment?</summary><p>The lab combines scheduled cohort experiences with flexible, asynchronous practice. Exact dates and expectations will be included with each cohort so leaders can plan realistically.</p></details>
+          <details><summary>Is the micro-credential required?</summary><p>No. General participants can access the learning and professional community without completing the additional evidence and reflection requirements.</p></details>
+          <details><summary>Will we focus on particular AI tools?</summary><p>Participants will explore useful tools, but the lab is not built around any one product. The durable focus is leadership judgment: choosing appropriate uses, evaluating risks, and creating responsible systems.</p></details>
+          <details><summary>Can the work connect to a current district initiative?</summary><p>Yes—that is strongly encouraged. The best artifacts address authentic priorities such as strategic planning, policy, professional learning, family communication, operations, or instructional support.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="interest">
+      <div class="wrap cta-card">
+        <div class="cta-grid"><div><span class="eyebrow" style="color:var(--cyan)">Future cohorts</span><h2>AI will keep moving. Lead your district forward with it.</h2><p>Join the interest list to receive future cohort dates, participation details, and micro-credential information when enrollment opens.</p></div><button class="btn btn-dark open-interest">Express interest <span aria-hidden="true">→</span></button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span>AI-Ready Superintendent Lab</span><span>Responsible leadership. Practical application. Stronger school systems.</span></div></footer>
+
+  <dialog class="modal" id="interest-modal" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <div class="modal-top"><div><span class="eyebrow">Future cohorts</span><h3 id="modal-title" style="font-size:1.8rem;margin:12px 0 5px">Stay in the loop.</h3><p class="form-note">Preview of the future-cohort interest experience.</p></div><button class="close" aria-label="Close interest form">×</button></div>
+      <form id="interest-form">
+        <div class="form-grid"><label>First name<input name="firstName" required autocomplete="given-name"></label><label>Last name<input name="lastName" required autocomplete="family-name"></label><label class="full">Professional email<input type="email" name="email" required autocomplete="email"></label><label>Role<select name="role"><option>Superintendent</option><option>Assistant superintendent</option><option>District administrator</option><option>Other education leader</option></select></label><label>Interest<select name="path"><option>General participation</option><option>Micro-credential pathway</option><option>Both / not sure yet</option></select></label></div>
+        <button class="btn btn-primary" type="submit">Preview confirmation</button>
+        <p class="form-note">This prototype does not transmit or store information. Connect the final form to the program’s chosen registration system before launch.</p>
+      </form>
+      <div class="success" id="success" role="status"><strong>Interest experience confirmed.</strong><br>This is how a successful submission will feel once the enrollment destination is connected.</div>
+    </div>
+  </dialog>
+
+  <script>
+    const topics = {
+      strategy:{kicker:'Set the direction',title:'Build an AI-ready leadership strategy.',copy:'Develop a clear point of view about where AI supports the district mission, where it does not, and how to move from scattered experimentation to coherent action.',items:['Readiness and opportunity scan','Leadership principles and guardrails','Implementation sequencing','Board and community communication']},
+      practice:{kicker:'Learn by doing',title:'Turn powerful tools into practical leadership capacity.',copy:'Explore real leadership workflows—from synthesis and planning to communication and professional learning—while keeping human judgment firmly in charge.',items:['Prompting for complex work','Research and synthesis','Communication workflows','Reusable leadership resources']},
+      people:{kicker:'Lead the change',title:'Build capacity without losing the human center.',copy:'AI implementation is a change-leadership challenge. Learn how to create psychological safety, support thoughtful experimentation, and bring staff and community members along.',items:['Professional learning design','Team learning routines','Community sensemaking','Culture and change strategy']},
+      responsibility:{kicker:'Earn trust',title:'Put responsibility into the operating model.',copy:'Move beyond generic cautions by connecting privacy, security, bias, equity, transparency, and human oversight to day-to-day district decisions.',items:['Responsible-use framework','Privacy and security questions','Equity and accessibility lens','Human review and accountability']}
+    };
+    const paths = {
+      participant:{label:'Flexible learning pathway',title:'General Participation',copy:'For leaders who want the full learning experience and peer community without a formal evidence-submission requirement.',checks:['Participate in cohort learning experiences','Explore tools through guided practice','Apply ideas to current district work','Exchange strategies with other leaders']},
+      credential:{label:'Evidence-based pathway',title:'Micro-Credential',copy:'For leaders who want to demonstrate applied learning through a practical district artifact, reflection, and evidence aligned to published criteria.',checks:['Complete the core learning experiences','Develop an authentic leadership artifact','Document rationale, safeguards, and impact','Submit evidence for credential review']}
+    };
+    const topicStage = document.getElementById('topic-stage');
+    const pathCard = document.getElementById('path-card');
+    function renderTopic(key){const t=topics[key];topicStage.innerHTML=`<div><span class="topic-kicker">${t.kicker}</span><h3>${t.title}</h3><p>${t.copy}</p></div><div class="topic-list">${t.items.map(x=>`<div>${x}</div>`).join('')}</div>`;}
+    function renderPath(key){const p=paths[key];pathCard.innerHTML=`<div class="path-copy"><span class="eyebrow" style="color:var(--cyan)">${p.label}</span><h3>${p.title}</h3><p>${p.copy}</p></div><div class="checklist">${p.checks.map(x=>`<div class="check"><b>✓</b><span>${x}</span></div>`).join('')}</div>`;}
+    document.querySelectorAll('[data-topic]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-topic]').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-selected','false');});button.classList.add('active');button.setAttribute('aria-selected','true');renderTopic(button.dataset.topic);}));
+    document.querySelectorAll('[data-path]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-path]').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-selected','false');});button.classList.add('active');button.setAttribute('aria-selected','true');renderPath(button.dataset.path);}));
+    const modal=document.getElementById('interest-modal');
+    document.querySelectorAll('.open-interest').forEach(button=>button.addEventListener('click',()=>modal.showModal()));
+    document.querySelector('.close').addEventListener('click',()=>modal.close());
+    modal.addEventListener('click',event=>{if(event.target===modal)modal.close();});
+    document.getElementById('interest-form').addEventListener('submit',event=>{event.preventDefault();event.currentTarget.style.display='none';document.getElementById('success').style.display='block';});
+    modal.addEventListener('close',()=>{document.getElementById('interest-form').style.display='block';document.getElementById('success').style.display='none';});
+    renderTopic('strategy'); renderPath('participant');
+  </script>
+</body>
+</html>
